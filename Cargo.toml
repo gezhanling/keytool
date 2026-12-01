@@ -1,0 +1,27 @@
+[package]
+name = "keytool"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_Threading",
+] }
+tray-icon = "0.20"
+winit = "0.30"
+winreg = "0.52"
+
+[build-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+winres = "0.1"
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+strip = true
+panic = "abort"
